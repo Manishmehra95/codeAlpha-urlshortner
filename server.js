@@ -90,8 +90,13 @@ const isBot = (ua) => {
     return /bot|crawler|spider|crawling|lighthouse|uptime|pingdom|googlebot|bingbot|yahoo|duckduckbot|baiduspider|yandexbot/i.test(ua);
 };
 
+// Redirect /index.html permanently to canonical root / to prevent duplicate URL indexing
+app.get('/index.html', (req, res) => {
+    res.redirect(301, 'https://shortifyurlshortner.vercel.app/');
+});
+
 // Track website visitors and serve dynamic SEO tags on homepage
-app.get(['/', '/index.html'], async (req, res) => {
+app.get('/', async (req, res) => {
     // 1. Record real visitor visit
     const userAgent = req.headers['user-agent'] || '';
     if (!isBot(userAgent)) {
@@ -129,6 +134,7 @@ app.get(['/', '/index.html'], async (req, res) => {
 
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+        res.setHeader('Link', '<https://shortifyurlshortner.vercel.app/>; rel="canonical"');
         return res.send(html);
     } catch (readErr) {
         console.error('Error reading index.html:', readErr);

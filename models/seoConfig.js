@@ -8,15 +8,15 @@ const seoConfigSchema = new mongoose.Schema({
     },
     title: {
         type: String,
-        default: 'Shortify'
+        default: 'Free URL Shortener – Create Short Links & QR Codes | Shortify'
     },
     description: {
         type: String,
-        default: 'Shortify is a free, lightning-fast, and secure URL Shortener. Convert long links into easy-to-share short URLs with custom aliases, instant QR codes, and click tracking.'
+        default: 'Shorten long URLs free with Shortify. Create custom branded links, download PNG QR codes, set expiry dates, and track real-time clicks with zero sign-up.'
     },
     keywords: {
         type: String,
-        default: 'Shortify, URL Shortener, Free URL Shortener, Best URL Shortener, Online Link Shortener, TinyURL Alternative, Bitly Alternative, Custom Short Links, QR Code URL Generator, Fast URL Shortener, Link Analytics'
+        default: 'Shortify, Free URL Shortener, Create Short Links, QR Code Generator, Custom URL Shortener, Link Shortener Online, Track Link Clicks, Expiring Short URLs'
     },
     updatedAt: {
         type: Date,
