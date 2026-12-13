@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://shortifyurlshortner.vercel.app/privacy-policy">
+
+    <title>Privacy Policy – Shortify URL Shortener</title>
+    <meta name="description" content="Read Shortify's Privacy Policy covering submitted URLs, anonymous click counts, browser local storage preferences, and third-party advertising cookies.">
+    <meta name="author" content="Manish Mehra">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shortify">
+    <meta property="og:url" content="https://shortifyurlshortner.vercel.app/privacy-policy">
+    <meta property="og:title" content="Privacy Policy – Shortify URL Shortener">
+    <meta property="og:description" content="How Shortify handles submitted URLs, aggregate click counts, and cookies.">
+    <meta property="og:image" content="https://shortifyurlshortner.vercel.app/favicon.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shortifyurlshortner.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://shortifyurlshortner.vercel.app/privacy-policy" }
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="/style.css?v=2.4">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <a href="/" class="logo" style="text-decoration: none;">
+                <i class="fas fa-link" aria-hidden="true"></i>
+                <span class="brand-title">Shortify</span>
+            </a>
+            <nav class="page-nav" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy" class="active">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+
+        <main class="card glassmorphism doc-card">
+            <h1>Privacy Policy</h1>
+            <p class="doc-meta">Last Updated: December 13, 2026</p>
+
+            <p>
+                Your privacy matters to us at <strong>Shortify</strong> (<a href="https://shortifyurlshortner.vercel.app/" class="inline-link">https://shortifyurlshortner.vercel.app/</a>). This Privacy Policy explains what information is collected when you use our URL shortener and QR code generator, and how it is handled.
+            </p>
+
+            <h2>1. Information We Collect</h2>
+            <ul>
+                <li><strong>Submitted Links &amp; Aliases:</strong> When you shorten a URL, we store the original destination URL, the generated short code or custom alias, creation date, and optional expiration date so redirection works reliably.</li>
+                <li><strong>Aggregate Click &amp; Visit Counters:</strong> We store numerical click counts per short link and aggregate daily/total site visitor counters. Shortify does not require user registration, names, emails, or account passwords from public visitors.</li>
+                <li><strong>Browser Preferences:</strong> Your selected light or dark theme preference is stored locally in your browser via <code>localStorage</code> and never sent to our servers.</li>
+            </ul>
+
+            <h2>2. Third-Party Services &amp; Advertising (Google AdSense)</h2>
+            <p>
+                Shortify may use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="inline-link">Google Ads Settings</a>.
+            </p>
+
+            <h2>3. Link Visibility &amp; Deletion</h2>
+            <p>
+                Do not shorten URLs containing sensitive personal tokens, private passwords, or confidential documents. You can delete a newly created link immediately from the result card using the Delete button, set an automatic expiration timer (1&ndash;365 days), or contact us via our <a href="/contact" class="inline-link">Contact page</a> to request removal of a short link.
+            </p>
+
+            <h2>4. Data Security</h2>
+            <p>
+                All communications between your browser and Shortify are encrypted via HTTPS. However, Shortify is not responsible for the privacy practices or content of external third-party websites linked through shortened URLs.
+            </p>
+
+            <h2>5. Contact</h2>
+            <p>
+                For privacy inquiries or link removal requests, please visit our <a href="/contact" class="inline-link">Contact &amp; Report Abuse</a> page.
+            </p>
+        </main>
+
+        <footer class="footer">
+            <nav class="footer-nav" aria-label="Site navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
+            <p>&copy; 2026 Shortify. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            var btn = document.getElementById('themeToggle');
+            var icon = btn.querySelector('i');
+            icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            btn.addEventListener('click', function() {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            });
+        })();
+    </script>
+</body>
+</html>

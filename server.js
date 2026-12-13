@@ -34,9 +34,17 @@ app.use(express.json()); // Parse JSON bodies
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
 
 // Ensure database is ready before handling database-dependent routes
+const STATIC_ASSET_RE = /\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|txt|xml|json)$/i;
+const NON_DB_PATHS = new Set([
+    '/about', '/about.html',
+    '/privacy-policy', '/privacy-policy.html',
+    '/terms', '/terms.html',
+    '/contact', '/contact.html',
+    '/google3c2c5129b6dbc9c8.html', '/googled5cd77b53033fa83.html'
+]);
+
 app.use(async (req, res, next) => {
-    // Only wait for DB on API, admin, and redirect routes (skip static assets)
-    if (req.path.startsWith('/api') || req.path === '/' || req.path.startsWith('/admin') || req.path.startsWith('/dashboard')) {
+    if (!STATIC_ASSET_RE.test(req.path) && !NON_DB_PATHS.has(req.path)) {
         try {
             await connectDB();
         } catch (err) {
@@ -90,6 +98,34 @@ const isBot = (ua) => {
     return /bot|crawler|spider|crawling|lighthouse|uptime|pingdom|googlebot|bingbot|yahoo|duckduckbot|baiduspider|yandexbot/i.test(ua);
 };
 
+// Helper to safely escape HTML attribute values during dynamic SEO injection
+const escapeHtmlAttr = (str = '') =>
+    String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+// Clean Trust & Informational Pages (and 301 redirects from .html duplicates)
+const PUBLIC_PAGES = [
+    { route: '/about', file: 'about.html' },
+    { route: '/privacy-policy', file: 'privacy-policy.html' },
+    { route: '/terms', file: 'terms.html' },
+    { route: '/contact', file: 'contact.html' }
+];
+
+PUBLIC_PAGES.forEach(({ route, file }) => {
+    app.get(`/${file}`, (req, res) => {
+        res.redirect(301, `https://shortifyurlshortner.vercel.app${route}`);
+    });
+    app.get(route, (req, res) => {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+        res.setHeader('Link', `<https://shortifyurlshortner.vercel.app${route}>; rel="canonical"`);
+        res.sendFile(path.join(__dirname, 'public', file));
+    });
+});
+
 // Redirect /index.html permanently to canonical root / to prevent duplicate URL indexing
 app.get('/index.html', (req, res) => {
     res.redirect(301, 'https://shortifyurlshortner.vercel.app/');
@@ -114,18 +150,21 @@ app.get('/', async (req, res) => {
             const seo = await SeoConfig.findOne({ identifier: 'site_seo' });
             if (seo) {
                 if (seo.title) {
-                    html = html.replace(/<title>.*?<\/title>/, `<title>${seo.title}</title>`)
-                               .replace(/<meta name="title" content=".*?"\s*\/?>/, `<meta name="title" content="${seo.title}">`)
-                               .replace(/<meta property="og:title" content=".*?"\s*\/?>/, `<meta property="og:title" content="${seo.title}">`)
-                               .replace(/<meta property="twitter:title" content=".*?"\s*\/?>/, `<meta property="twitter:title" content="${seo.title}">`);
+                    const safeTitle = escapeHtmlAttr(seo.title);
+                    html = html.replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`)
+                               .replace(/<meta name="title" content=".*?"\s*\/?>/, `<meta name="title" content="${safeTitle}">`)
+                               .replace(/<meta property="og:title" content=".*?"\s*\/?>/, `<meta property="og:title" content="${safeTitle}">`)
+                               .replace(/<meta property="twitter:title" content=".*?"\s*\/?>/, `<meta property="twitter:title" content="${safeTitle}">`);
                 }
                 if (seo.description) {
-                    html = html.replace(/<meta name="description" content=".*?"\s*\/?>/, `<meta name="description" content="${seo.description}">`)
-                               .replace(/<meta property="og:description" content=".*?"\s*\/?>/, `<meta property="og:description" content="${seo.description}">`)
-                               .replace(/<meta property="twitter:description" content=".*?"\s*\/?>/, `<meta property="twitter:description" content="${seo.description}">`);
+                    const safeDesc = escapeHtmlAttr(seo.description);
+                    html = html.replace(/<meta name="description" content=".*?"\s*\/?>/, `<meta name="description" content="${safeDesc}">`)
+                               .replace(/<meta property="og:description" content=".*?"\s*\/?>/, `<meta property="og:description" content="${safeDesc}">`)
+                               .replace(/<meta property="twitter:description" content=".*?"\s*\/?>/, `<meta property="twitter:description" content="${safeDesc}">`);
                 }
                 if (seo.keywords) {
-                    html = html.replace(/<meta name="keywords" content=".*?"\s*\/?>/, `<meta name="keywords" content="${seo.keywords}">`);
+                    const safeKeywords = escapeHtmlAttr(seo.keywords);
+                    html = html.replace(/<meta name="keywords" content=".*?"\s*\/?>/, `<meta name="keywords" content="${safeKeywords}">`);
                 }
             }
         } catch (seoErr) {
@@ -174,7 +213,11 @@ app.use(express.static(path.join(__dirname, 'public'), {
     }
 }));
 
-// API Routes
+// API Routes (block search indexing of JSON endpoints)
+app.use('/api', (req, res, next) => {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    next();
+});
 app.use('/api/admin', adminRoutes);
 app.use('/api', urlRoutes);
 

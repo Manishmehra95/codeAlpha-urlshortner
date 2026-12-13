@@ -3,6 +3,11 @@ const { nanoid } = require('nanoid');
 const QRCode = require('qrcode');
 const Url = require('../models/url');
 
+const RESERVED_ALIASES = new Set([
+    'admin', 'dashboard', 'portal', 'about', 'contact',
+    'privacy-policy', 'terms', 'sitemap', 'robots', 'manifest', 'api'
+]);
+
 /**
  * URL Controller
  * Handles all URL shortening and redirection logic
@@ -68,9 +73,17 @@ const shortenUrl = async (req, res) => {
                 });
             }
 
+            if (RESERVED_ALIASES.has(customAlias.trim().toLowerCase())) {
+                return res.status(400).json({
+                    success: false,
+                    error: 'This alias is reserved. Please choose another custom alias'
+                });
+            }
+
             // Check if alias is already taken
+            const normalizedAlias = customAlias.trim().toLowerCase();
             const existingAlias = await Url.findOne({ 
-                $or: [{ shortCode: customAlias }, { customAlias }] 
+                $or: [{ shortCode: normalizedAlias }, { customAlias: normalizedAlias }] 
             });
             if (existingAlias) {
                 return res.status(400).json({

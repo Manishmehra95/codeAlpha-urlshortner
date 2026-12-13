@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://shortifyurlshortner.vercel.app/about">
+
+    <title>About Shortify – Free URL Shortener &amp; QR Code Tool</title>
+    <meta name="description" content="Learn about Shortify, a free URL shortener and QR code generator built with Node.js, Express, and MongoDB to simplify link sharing and click analytics.">
+    <meta name="author" content="Manish Mehra">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shortify">
+    <meta property="og:url" content="https://shortifyurlshortner.vercel.app/about">
+    <meta property="og:title" content="About Shortify – Free URL Shortener &amp; QR Code Tool">
+    <meta property="og:description" content="Learn about Shortify, a free URL shortener and QR code generator built to simplify link sharing and click tracking.">
+    <meta property="og:image" content="https://shortifyurlshortner.vercel.app/favicon.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shortifyurlshortner.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "About", "item": "https://shortifyurlshortner.vercel.app/about" }
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="/style.css?v=2.4">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <a href="/" class="logo" style="text-decoration: none;">
+                <i class="fas fa-link" aria-hidden="true"></i>
+                <span class="brand-title">Shortify</span>
+            </a>
+            <nav class="page-nav" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/about" class="active">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+
+        <main class="card glassmorphism doc-card">
+            <h1>About Shortify</h1>
+            <p class="doc-meta">Free Online URL Shortener &amp; QR Code Generator</p>
+
+            <p>
+                <strong>Shortify</strong> is a lightweight, fast, and free web application created to make sharing long web addresses effortless. Whether you are sharing an article on WhatsApp, placing a link in your Instagram bio, or printing a QR code on a poster, Shortify converts unwieldy links into clean, memorable URLs in seconds.
+            </p>
+
+            <h2>What Shortify Offers</h2>
+            <ul>
+                <li><strong>Instant URL Shortening:</strong> Turn long <code>http://</code> or <code>https://</code> links into compact 6-character short URLs without creating an account.</li>
+                <li><strong>Custom Link Aliases:</strong> Personalize your short links with readable 4&ndash;20 character slugs under Advanced Options.</li>
+                <li><strong>Server-Side PNG QR Codes:</strong> Every shortened link comes with an automatically generated PNG QR code ready for instant download.</li>
+                <li><strong>Optional Link Expiration:</strong> Set links to expire automatically after 1 to 365 days for time-sensitive promotions and shared resources.</li>
+                <li><strong>Real-Time Click Tracking:</strong> Monitor how many times your shortened link has been visited.</li>
+            </ul>
+
+            <h2>Technology &amp; Developer</h2>
+            <p>
+                Shortify is built and maintained by <a href="https://manishmehraportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-link">Manish Mehra</a> using Node.js, Express, MongoDB, and Vercel serverless infrastructure. Our focus is speed, clean accessibility, and reliable HTTPS redirection across mobile and desktop browsers.
+            </p>
+
+            <p style="margin-top: 1.5rem;">
+                <a href="/" class="btn-primary" style="display: inline-block; text-decoration: none;">Try Shortify URL Shortener</a>
+            </p>
+        </main>
+
+        <footer class="footer">
+            <nav class="footer-nav" aria-label="Site navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
+            <p>&copy; 2026 Shortify. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            var btn = document.getElementById('themeToggle');
+            var icon = btn.querySelector('i');
+            icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            btn.addEventListener('click', function() {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            });
+        })();
+    </script>
+</body>
+</html>

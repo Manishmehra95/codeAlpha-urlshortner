@@ -31,5 +31,9 @@ Shortify enables users and AI agents to transform long URLs into clean, manageab
 
 ## Website Links
 - [Shortify Homepage](https://shortifyurlshortner.vercel.app/): Main application interface.
+- [About Shortify](https://shortifyurlshortner.vercel.app/about): Overview of features and technology.
+- [Privacy Policy](https://shortifyurlshortner.vercel.app/privacy-policy): Privacy and analytics details.
+- [Terms of Service](https://shortifyurlshortner.vercel.app/terms): Acceptable use policy.
+- [Contact](https://shortifyurlshortner.vercel.app/contact): Developer contact and abuse reporting.
 - [Robots Configuration](https://shortifyurlshortner.vercel.app/robots.txt): Search crawler directives.
 - [Sitemap](https://shortifyurlshortner.vercel.app/sitemap.xml): XML sitemap for search engines.

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://shortifyurlshortner.vercel.app/contact">
+
+    <title>Contact &amp; Report Abuse – Shortify URL Shortener</title>
+    <meta name="description" content="Contact the developer of Shortify URL Shortener for support, feedback, link removal requests, or reporting malicious and abusive short links.">
+    <meta name="author" content="Manish Mehra">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shortify">
+    <meta property="og:url" content="https://shortifyurlshortner.vercel.app/contact">
+    <meta property="og:title" content="Contact &amp; Report Abuse – Shortify URL Shortener">
+    <meta property="og:description" content="Get support, share feedback, or report suspicious short URLs on Shortify.">
+    <meta property="og:image" content="https://shortifyurlshortner.vercel.app/favicon.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shortifyurlshortner.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Contact", "item": "https://shortifyurlshortner.vercel.app/contact" }
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="/style.css?v=2.4">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <a href="/" class="logo" style="text-decoration: none;">
+                <i class="fas fa-link" aria-hidden="true"></i>
+                <span class="brand-title">Shortify</span>
+            </a>
+            <nav class="page-nav" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact" class="active">Contact</a>
+            </nav>
+        </header>
+
+        <main class="card glassmorphism doc-card">
+            <h1>Contact &amp; Report Abuse</h1>
+            <p class="doc-meta">Need help, feedback, or want to report a link?</p>
+
+            <p>
+                Shortify is developed and maintained by <strong>Manish Mehra</strong>. If you have questions, feature suggestions, link deletion requests, or want to report an abusive short link, you can reach out directly through any of the channels below.
+            </p>
+
+            <h2>Official Channels</h2>
+            <ul>
+                <li><strong>Developer Portfolio:</strong> <a href="https://manishmehraportfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-link">manishmehraportfolio.vercel.app</a></li>
+                <li><strong>GitHub Issues / Repository:</strong> <a href="https://github.com/Manishmehra95/codeAlpha-urlshortner" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/Manishmehra95/codeAlpha-urlshortner</a></li>
+                <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/manish-mehra-0161043aa" target="_blank" rel="noopener noreferrer" class="inline-link">linkedin.com/in/manish-mehra-0161043aa</a></li>
+                <li><strong>Instagram:</strong> <a href="https://www.instagram.com/m_manish__mehra?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="inline-link">@m_manish__mehra</a></li>
+            </ul>
+
+            <h2>How to Report a Malicious Link</h2>
+            <p>
+                Please include the exact Shortify short URL (for example, <code>https://shortifyurlshortner.vercel.app/xxxxxx</code>) and a brief description of the issue when reaching out via GitHub or LinkedIn so we can review and remove violating links promptly.
+            </p>
+        </main>
+
+        <footer class="footer">
+            <nav class="footer-nav" aria-label="Site navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
+            <p>&copy; 2026 Shortify. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            var btn = document.getElementById('themeToggle');
+            var icon = btn.querySelector('i');
+            icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            btn.addEventListener('click', function() {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            });
+        })();
+    </script>
+</body>
+</html>

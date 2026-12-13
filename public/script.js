@@ -193,7 +193,7 @@ function generateQRCode(url, qrDataUrl) {
     
     const img = document.createElement('img');
     img.src = imgSrc;
-    img.alt = 'QR Code';
+    img.alt = `QR Code for shortened URL ${url}`;
     img.width = 150;
     img.height = 150;
     img.style.borderRadius = '8px';

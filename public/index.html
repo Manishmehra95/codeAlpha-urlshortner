@@ -19,10 +19,15 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shortify">
+    <meta property="og:locale" content="en_US">
     <meta property="og:url" content="https://shortifyurlshortner.vercel.app/">
     <meta property="og:title" content="Free URL Shortener – Create Short Links &amp; QR Codes | Shortify">
     <meta property="og:description" content="Shorten long URLs free with Shortify. Create custom branded links, download PNG QR codes, set expiry dates, and track real-time clicks with zero sign-up.">
     <meta property="og:image" content="https://shortifyurlshortner.vercel.app/favicon.png">
+    <meta property="og:image:width" content="256">
+    <meta property="og:image:height" content="256">
+    <meta property="og:image:alt" content="Shortify Free URL Shortener and QR Code Generator Logo">
 
     <!-- Twitter Card -->
     <meta property="twitter:card" content="summary_large_image">
@@ -30,6 +35,7 @@
     <meta property="twitter:title" content="Free URL Shortener – Create Short Links &amp; QR Codes | Shortify">
     <meta property="twitter:description" content="Shorten long URLs free with Shortify. Create custom branded links, download PNG QR codes, set expiry dates, and track real-time clicks with zero sign-up.">
     <meta property="twitter:image" content="https://shortifyurlshortner.vercel.app/favicon.png">
+    <meta property="twitter:image:alt" content="Shortify Free URL Shortener and QR Code Generator">
 
     <!-- Schema.org JSON-LD Structured Data for Search Console & Rich Snippets -->
     <script type="application/ld+json">
@@ -41,6 +47,15 @@
       "description": "Shorten long URLs free with Shortify. Create custom branded links, download PNG QR codes, set expiry dates, and track real-time clicks with zero sign-up.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript. Compatible with modern desktop and mobile browsers.",
+      "isAccessibleForFree": true,
+      "featureList": [
+        "Free Online URL Shortening",
+        "Custom Branded Short Link Aliases",
+        "Instant PNG QR Code Generator and Download",
+        "Automatic Link Expiration Timer (1-365 Days)",
+        "Real-Time Click Tracking Analytics"
+      ],
       "author": {
         "@type": "Person",
         "name": "Manish Mehra",
@@ -111,10 +126,10 @@
     </script>
 
     <!-- Favicon (Purple Shortify Icon) -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-    <link rel="icon" type="image/png" sizes="256x256" href="favicon.png?v=3">
-    <link rel="shortcut icon" href="favicon.ico?v=3">
-    <link rel="apple-touch-icon" href="favicon.png?v=3">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="apple-touch-icon" href="/favicon.png?v=3">
 
     <!-- Preconnect to CDNs for speed -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -127,8 +142,8 @@
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
     <!-- Preload Critical CSS with cache-busting -->
-    <link rel="preload" href="style.css?v=2.3" as="style">
-    <link rel="stylesheet" href="style.css?v=2.3">
+    <link rel="preload" href="/style.css?v=2.4" as="style">
+    <link rel="stylesheet" href="/style.css?v=2.4">
 
     <!-- Non-blocking Lazy Load for Google AdSense (Prevents CLS & Speed drops) -->
     <script>
@@ -161,10 +176,10 @@
         <!-- Header -->
         <header class="header">
             <div class="logo">
-                <i class="fas fa-link"></i>
-                <h1>Shortify</h1>
+                <i class="fas fa-link" aria-hidden="true"></i>
+                <span class="brand-title">Shortify</span>
             </div>
-            <p class="subtitle">Free URL Shortener — Create Custom Short Links, Track Clicks &amp; Instant QR Codes</p>
+            <h1 class="subtitle">Free URL Shortener &ndash; Create Short Links, Custom Aliases &amp; QR Codes</h1>
         </header>
 
         <!-- Main Card -->
@@ -322,83 +337,109 @@
             </div>
         </section>
 
-        <!-- SEO Content: How It Works -->
-        <section class="seo-section glassmorphism" aria-label="How URL Shortener Works">
-            <h2 class="seo-heading">How Shortify URL Shortener Works</h2>
+        <!-- SEO Content: What is a URL Shortener & How It Works -->
+        <section class="seo-section glassmorphism" aria-label="What is a URL Shortener and How It Works">
+            <h2 class="seo-heading">What Is a URL Shortener &amp; How Does Shortify Work?</h2>
             <p class="seo-intro">
-                <strong>Shortify</strong> turns long, hard-to-read web addresses containing tracking parameters or deep paths into clean, shareable links. Under the hood, our server validates your original URL, pairs it with a compact 6-character code or your own custom alias, generates a high-resolution PNG QR code, and routes visitors directly to your destination while tracking live clicks.
+                A <strong>URL shortener</strong> is an online utility that converts long, complex web addresses—often cluttered with query strings, UTM tags, or deep folder paths—into compact, readable short links. When someone clicks a Shortify link, our server looks up the unique short code or custom alias in the database and forwards the visitor directly to the original destination over HTTPS while incrementing real-time click analytics.
             </p>
 
-            <h3 class="seo-subheading">Create a Short Link &amp; QR Code in 3 Simple Steps</h3>
+            <h3 class="seo-subheading">Shorten a Link Online in 3 Simple Steps</h3>
             <div class="steps-grid">
                 <div class="step-card">
                     <span class="step-badge">1</span>
                     <h4>Paste Your Long URL</h4>
-                    <p>Copy any web link from YouTube, Instagram, Google Drive, Amazon, GitHub, or your blog and paste it into the input box above.</p>
+                    <p>Copy any valid <code>http://</code> or <code>https://</code> link from YouTube, Instagram, Google Drive, GitHub, or an online store and paste it into the URL box above.</p>
                 </div>
                 <div class="step-card">
                     <span class="step-badge">2</span>
                     <h4>Add Custom Alias or Expiry</h4>
-                    <p>Open <strong>Advanced Options</strong> to choose a memorable branded slug (e.g., <code>/my-promo</code>) or set automatic link expiration between 1 and 365 days.</p>
+                    <p>Open <strong>Advanced Options</strong> to set a memorable custom slug (4&ndash;20 characters, such as <code>/my-promo</code>) or schedule an automatic expiry date from 1 to 365 days.</p>
                 </div>
                 <div class="step-card">
                     <span class="step-badge">3</span>
-                    <h4>Copy, Download QR &amp; Share</h4>
-                    <p>Press <strong>Shorten URL</strong> to copy your new link, share it anywhere online, or download its PNG QR code for offline flyers and presentations.</p>
+                    <h4>Share Link or Download QR Code</h4>
+                    <p>Click <strong>Shorten URL</strong> to copy your clean link, share it via WhatsApp or social media, or download a PNG QR code for printed materials.</p>
                 </div>
             </div>
         </section>
 
         <!-- Benefits & Use Cases Section -->
-        <section class="seo-section glassmorphism" aria-label="Benefits and Use Cases of Shortify">
-            <h2 class="seo-heading">Benefits of Using Shortify</h2>
+        <section class="seo-section glassmorphism" aria-label="Benefits of Short URLs">
+            <h2 class="seo-heading">Benefits of Short URLs with Shortify</h2>
             <p class="seo-intro">
-                Short, branded links look cleaner, fit easily inside character-limited social bios, and build higher trust than messy 200-character URLs.
+                Clean, concise links are easier to read, take less space in bios and text messages, and make every campaign trackable without third-party clutter.
             </p>
             <div class="benefits-grid">
                 <div class="benefit-item">
-                    <i class="fas fa-check-circle"></i>
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
                     <div>
-                        <h4>100% Free with Zero Sign-Up</h4>
-                        <p>Start shortening links immediately without creating an account, verifying email, or hitting paywalls.</p>
+                        <h3>100% Free with Zero Sign-Up</h3>
+                        <p>Start creating short links immediately without registering an account, confirming emails, or encountering usage paywalls.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
-                    <i class="fas fa-tag"></i>
+                    <i class="fas fa-tag" aria-hidden="true"></i>
                     <div>
-                        <h4>Custom Branded Aliases</h4>
-                        <p>Replace random characters with readable keywords so people know where a link leads before clicking.</p>
+                        <h3>Custom Branded Aliases</h3>
+                        <p>Replace random characters with readable keywords so recipients immediately recognize what your short link points to.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
-                    <i class="fas fa-hourglass-half"></i>
+                    <i class="fas fa-hourglass-half" aria-hidden="true"></i>
                     <div>
-                        <h4>Automatic Link Expiration</h4>
-                        <p>Ideal for limited-time offers, event registrations, and temporary file shares that should deactivate automatically.</p>
+                        <h3>Automatic Link Expiration</h3>
+                        <p>Set optional link lifespans between 1 and 365 days for limited-time promotions, event sign-ups, or temporary file sharing.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
-                    <i class="fas fa-mobile-alt"></i>
+                    <i class="fas fa-mobile-alt" aria-hidden="true"></i>
                     <div>
-                        <h4>Print &amp; Mobile Ready QR Codes</h4>
-                        <p>Every shortened link includes a ready-to-download PNG QR code that scans cleanly on iOS and Android cameras.</p>
+                        <h3>Print &amp; Mobile Ready QR Codes</h3>
+                        <p>Every shortened link generates a high-contrast PNG QR code that scans reliably on Android and iPhone cameras.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
-                    <i class="fas fa-share-alt"></i>
+                    <i class="fas fa-share-alt" aria-hidden="true"></i>
                     <div>
-                        <h4>Higher Click-Through Rates</h4>
-                        <p>Clean URLs stand out neatly in WhatsApp messages, YouTube descriptions, LinkedIn posts, and SMS alerts.</p>
+                        <h3>Cleaner Social &amp; Messaging Sharing</h3>
+                        <p>Short URLs prevent awkward line wraps in WhatsApp messages, YouTube video descriptions, LinkedIn posts, and SMS alerts.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
-                    <i class="fas fa-globe"></i>
+                    <i class="fas fa-globe" aria-hidden="true"></i>
                     <div>
-                        <h4>Works for Creators, Students &amp; Teams</h4>
-                        <p>Perfect for sharing portfolios, GitHub repositories, affiliate products, Google Forms, and event invites.</p>
+                        <h3>Built for Creators, Students &amp; Teams</h3>
+                        <p>Ideal for sharing developer portfolios, GitHub repositories, resumes, Google Forms, webinar invites, and product pages.</p>
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- Dedicated QR Code Guide Section -->
+        <section class="seo-section glassmorphism" aria-label="How to Generate QR Codes">
+            <h2 class="seo-heading">How to Generate &amp; Download QR Codes for Short Links</h2>
+            <p class="seo-intro">
+                Need an offline way to send people to your website? Shortify doubles as a <strong>URL Shortener with QR Code generator</strong> so you do not need two separate tools.
+            </p>
+            <div class="info-columns">
+                <div class="info-card">
+                    <h3>Instant PNG QR Generation</h3>
+                    <p>Every time you shorten a URL—whether using an auto-generated code or a custom alias—Shortify automatically creates a scannable QR code on the server and displays it directly in your result card. Click <strong>Download QR</strong> to save it as a crisp PNG image.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Where Short Link QR Codes Help Most</h3>
+                    <p>Place downloadable QR codes on event posters, restaurant menus, business cards, presentation slides, YouTube thumbnails, and product packaging. Because the QR code encodes your short link, the pattern stays clean, compact, and fast for smartphone cameras to scan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy & Security Information -->
+        <section class="seo-section glassmorphism" aria-label="Privacy and Link Security Information">
+            <h2 class="seo-heading">Privacy, Link Safety &amp; Transparency</h2>
+            <p class="seo-intro">
+                Shortify is committed to safe and transparent link management. All submitted links undergo format validation before saving, and every redirect is transmitted over HTTPS. We do not require personal accounts or passwords to shorten URLs, and abusive, phishing, or deceptive links are strictly prohibited under our <a href="/terms" class="inline-link">Terms of Service</a>. Read our <a href="/privacy-policy" class="inline-link">Privacy Policy</a> for details on analytics and cookies, or <a href="/contact" class="inline-link">Contact Us</a> to report suspicious links.
+            </p>
         </section>
 
         <!-- FAQ Section for Search Snippets & User Help -->
@@ -434,12 +475,19 @@
 
         <!-- Footer -->
         <footer class="footer">
+            <nav class="footer-nav" aria-label="Site navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
             <p>&copy; 2026 Shortify. All rights reserved.</p>
             <div class="footer-links">
-                <a href="https://manishmehraportfolio.vercel.app/" aria-label="Portfolio Website" title="Portfolio" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i></a>
-                <a href="https://github.com/Manishmehra95" aria-label="GitHub Profile" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/manish-mehra-0161043aa" aria-label="LinkedIn Profile" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.instagram.com/m_manish__mehra?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram Profile" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="https://manishmehraportfolio.vercel.app/" aria-label="Portfolio Website" title="Portfolio" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i></a>
+                <a href="https://github.com/Manishmehra95" aria-label="GitHub Profile" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/manish-mehra-0161043aa" aria-label="LinkedIn Profile" title="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/m_manish__mehra?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" aria-label="Instagram Profile" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i></a>
             </div>
         </footer>
     </div>
@@ -448,6 +496,6 @@
     <div class="toast-container" id="toastContainer"></div>
 
     <!-- Custom JavaScript (Deferred with cache-busting) -->
-    <script defer src="script.js?v=2.1"></script>
+    <script defer src="/script.js?v=2.2"></script>
 </body>
 </html>

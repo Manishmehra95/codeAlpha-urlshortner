@@ -183,7 +183,8 @@ body::before {
     background-clip: text;
 }
 
-.logo h1 {
+.logo h1,
+.logo .brand-title {
     font-size: 2.5rem;
     font-weight: 700;
     background: var(--gradient-primary);
@@ -195,7 +196,9 @@ body::before {
 .subtitle {
     color: var(--text-secondary);
     font-size: 1.1rem;
-    font-weight: 400;
+    font-weight: 500;
+    max-width: 700px;
+    margin: 0 auto;
 }
 
 /* ==================== Card (Glassmorphism) ==================== */
@@ -657,7 +660,7 @@ body::before {
     flex-shrink: 0;
 }
 
-.benefit-item h4 {
+.benefit-item h3 {
     font-size: 1rem;
     color: var(--text-primary);
     margin-bottom: var(--spacing-xs);
@@ -667,6 +670,118 @@ body::before {
     font-size: 0.9rem;
     color: var(--text-secondary);
     line-height: 1.55;
+}
+
+.info-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.info-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+}
+
+.info-card h3 {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.info-card p {
+    font-size: 0.93rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.inline-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.inline-link:hover {
+    color: var(--secondary-color);
+}
+
+/* ==================== Trust / Info Subpages ==================== */
+.page-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.page-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.page-nav a:hover,
+.page-nav a.active {
+    color: var(--primary-color);
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.doc-card h1 {
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.doc-meta {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-bottom: var(--spacing-xl);
+}
+
+.doc-card h2 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-sm);
+}
+
+.doc-card p,
+.doc-card li {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-sm);
+}
+
+.doc-card ul {
+    padding-left: 1.25rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.footer-nav a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
 }
 
 .seo-heading {
@@ -874,7 +989,8 @@ body::before {
         padding: var(--spacing-md);
     }
     
-    .logo h1 {
+    .logo h1,
+    .logo .brand-title {
         font-size: 1.8rem;
     }
     
@@ -913,7 +1029,8 @@ body::before {
     }
     
     .features,
-    .benefits-grid {
+    .benefits-grid,
+    .info-columns {
         grid-template-columns: 1fr;
     }
     
@@ -941,7 +1058,8 @@ body::before {
 }
 
 @media (max-width: 480px) {
-    .logo h1 {
+    .logo h1,
+    .logo .brand-title {
         font-size: 1.5rem;
     }
     

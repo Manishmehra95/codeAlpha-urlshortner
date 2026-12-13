@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://shortifyurlshortner.vercel.app/terms">
+
+    <title>Terms of Service – Shortify URL Shortener</title>
+    <meta name="description" content="Read Shortify's Terms of Service and Acceptable Use Policy, including rules against spam, phishing, malware links, and link expiration policies.">
+    <meta name="author" content="Manish Mehra">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shortify">
+    <meta property="og:url" content="https://shortifyurlshortner.vercel.app/terms">
+    <meta property="og:title" content="Terms of Service – Shortify URL Shortener">
+    <meta property="og:description" content="Terms of Service and acceptable use guidelines for Shortify URL Shortener.">
+    <meta property="og:image" content="https://shortifyurlshortner.vercel.app/favicon.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://shortifyurlshortner.vercel.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://shortifyurlshortner.vercel.app/terms" }
+      ]
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="/style.css?v=2.4">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <a href="/" class="logo" style="text-decoration: none;">
+                <i class="fas fa-link" aria-hidden="true"></i>
+                <span class="brand-title">Shortify</span>
+            </a>
+            <nav class="page-nav" aria-label="Primary navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms" class="active">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </header>
+
+        <main class="card glassmorphism doc-card">
+            <h1>Terms of Service</h1>
+            <p class="doc-meta">Last Updated: December 13, 2026</p>
+
+            <p>
+                By using <strong>Shortify</strong> (<a href="https://shortifyurlshortner.vercel.app/" class="inline-link">https://shortifyurlshortner.vercel.app/</a>), you agree to comply with the following terms and acceptable use rules.
+            </p>
+
+            <h2>1. Acceptable Use Policy</h2>
+            <p>You may NOT use Shortify to shorten or distribute links that lead to:</p>
+            <ul>
+                <li>Phishing pages, credential harvesting, impersonation, or deceptive scams.</li>
+                <li>Malware, viruses, ransomware, spyware, or harmful software downloads.</li>
+                <li>Unsolicited bulk spam, illegal content, harassment, or copyright-infringing material.</li>
+            </ul>
+
+            <h2>2. Link Removal &amp; Expiration</h2>
+            <p>
+                Shortify reserves the right to remove any shortened URL or custom alias that violates these terms or receives abuse reports without prior notice. Links created with an expiration period (1&ndash;365 days) are automatically deactivated after expiry.
+            </p>
+
+            <h2>3. Service Availability</h2>
+            <p>
+                Shortify is provided free of charge on an "as-is" and "as-available" basis without warranties of any kind. We strive to maintain high availability, but we are not liable for downtime, lost links, or third-party destination websites.
+            </p>
+
+            <h2>4. Reporting Abuse</h2>
+            <p>
+                If you encounter a suspicious or malicious Shortify link, please report it immediately through our <a href="/contact" class="inline-link">Contact page</a> so we can review and deactivate it promptly.
+            </p>
+        </main>
+
+        <footer class="footer">
+            <nav class="footer-nav" aria-label="Site navigation">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms</a>
+                <a href="/contact">Contact</a>
+            </nav>
+            <p>&copy; 2026 Shortify. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            var savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            var btn = document.getElementById('themeToggle');
+            var icon = btn.querySelector('i');
+            icon.className = savedTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            btn.addEventListener('click', function() {
+                var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                icon.className = next === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            });
+        })();
+    </script>
+</body>
+</html>
