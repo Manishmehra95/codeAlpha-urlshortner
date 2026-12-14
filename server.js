@@ -33,7 +33,6 @@ app.use(morgan('dev')); // HTTP request logger
 app.use(express.json()); // Parse JSON bodies
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
 
-// Ensure database is ready before handling database-dependent routes
 const STATIC_ASSET_RE = /\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|txt|xml|json)$/i;
 const NON_DB_PATHS = new Set([
     '/about', '/about.html',
@@ -43,8 +42,37 @@ const NON_DB_PATHS = new Set([
     '/google3c2c5129b6dbc9c8.html', '/googled5cd77b53033fa83.html'
 ]);
 
+const isBot = (ua) => {
+    if (!ua) return false;
+    return /bot|crawler|spider|crawling|lighthouse|uptime|pingdom|googlebot|bingbot|yahoo|duckduckbot|baiduspider|yandexbot/i.test(ua);
+};
+
+// In-memory cache for fast TTFB on homepage & crawlers
+let seoCache = { data: null, expiresAt: 0 };
+let indexHtmlCache = null;
+
+async function getIndexHtmlTemplate() {
+    if (!indexHtmlCache) {
+        indexHtmlCache = await fs.promises.readFile(path.join(__dirname, 'public', 'index.html'), 'utf8');
+    }
+    return indexHtmlCache;
+}
+
+async function getCachedSeoConfig() {
+    if (Date.now() < seoCache.expiresAt) {
+        return seoCache.data;
+    }
+    if (mongoose.connection.readyState !== 1) {
+        return seoCache.data;
+    }
+    const seo = await SeoConfig.findOne({ identifier: 'site_seo' }).lean();
+    seoCache = { data: seo, expiresAt: Date.now() + 60 * 1000 };
+    return seo;
+}
+
 app.use(async (req, res, next) => {
-    if (!STATIC_ASSET_RE.test(req.path) && !NON_DB_PATHS.has(req.path)) {
+    const isHomepageBot = req.path === '/' && isBot(req.headers['user-agent'] || '');
+    if (!STATIC_ASSET_RE.test(req.path) && !NON_DB_PATHS.has(req.path) && !isHomepageBot) {
         try {
             await connectDB();
         } catch (err) {
@@ -92,12 +120,6 @@ app.get(['/admin', '/dashboard', '/portal'], (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
-// Helper to filter out automated bots/crawlers from inflating visitor counts
-const isBot = (ua) => {
-    if (!ua) return false;
-    return /bot|crawler|spider|crawling|lighthouse|uptime|pingdom|googlebot|bingbot|yahoo|duckduckbot|baiduspider|yandexbot/i.test(ua);
-};
-
 // Helper to safely escape HTML attribute values during dynamic SEO injection
 const escapeHtmlAttr = (str = '') =>
     String(str)
@@ -133,42 +155,34 @@ app.get('/index.html', (req, res) => {
 
 // Track website visitors and serve dynamic SEO tags on homepage
 app.get('/', async (req, res) => {
-    // 1. Record real visitor visit
     const userAgent = req.headers['user-agent'] || '';
-    if (!isBot(userAgent)) {
-        try {
-            await SiteStats.recordVisit();
-        } catch (err) {
-            console.error('Visit track error on GET /:', err);
-        }
-    }
+    const bot = isBot(userAgent);
 
-    // 2. Read and dynamically inject SEO tags into index.html
     try {
-        let html = await fs.promises.readFile(path.join(__dirname, 'public', 'index.html'), 'utf8');
-        try {
-            const seo = await SeoConfig.findOne({ identifier: 'site_seo' });
-            if (seo) {
-                if (seo.title) {
-                    const safeTitle = escapeHtmlAttr(seo.title);
-                    html = html.replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`)
-                               .replace(/<meta name="title" content=".*?"\s*\/?>/, `<meta name="title" content="${safeTitle}">`)
-                               .replace(/<meta property="og:title" content=".*?"\s*\/?>/, `<meta property="og:title" content="${safeTitle}">`)
-                               .replace(/<meta property="twitter:title" content=".*?"\s*\/?>/, `<meta property="twitter:title" content="${safeTitle}">`);
-                }
-                if (seo.description) {
-                    const safeDesc = escapeHtmlAttr(seo.description);
-                    html = html.replace(/<meta name="description" content=".*?"\s*\/?>/, `<meta name="description" content="${safeDesc}">`)
-                               .replace(/<meta property="og:description" content=".*?"\s*\/?>/, `<meta property="og:description" content="${safeDesc}">`)
-                               .replace(/<meta property="twitter:description" content=".*?"\s*\/?>/, `<meta property="twitter:description" content="${safeDesc}">`);
-                }
-                if (seo.keywords) {
-                    const safeKeywords = escapeHtmlAttr(seo.keywords);
-                    html = html.replace(/<meta name="keywords" content=".*?"\s*\/?>/, `<meta name="keywords" content="${safeKeywords}">`);
-                }
+        const tasks = [getIndexHtmlTemplate(), getCachedSeoConfig().catch(() => null)];
+        if (!bot) {
+            tasks.push(SiteStats.recordVisit().catch(err => console.error('Visit track error on GET /:', err)));
+        }
+
+        let [html, seo] = await Promise.all(tasks);
+        if (seo) {
+            if (seo.title) {
+                const safeTitle = escapeHtmlAttr(seo.title);
+                html = html.replace(/<title>.*?<\/title>/, `<title>${safeTitle}</title>`)
+                           .replace(/<meta name="title" content=".*?"\s*\/?>/, `<meta name="title" content="${safeTitle}">`)
+                           .replace(/<meta property="og:title" content=".*?"\s*\/?>/, `<meta property="og:title" content="${safeTitle}">`)
+                           .replace(/<meta property="twitter:title" content=".*?"\s*\/?>/, `<meta property="twitter:title" content="${safeTitle}">`);
             }
-        } catch (seoErr) {
-            console.error('Dynamic SEO fetch error:', seoErr);
+            if (seo.description) {
+                const safeDesc = escapeHtmlAttr(seo.description);
+                html = html.replace(/<meta name="description" content=".*?"\s*\/?>/, `<meta name="description" content="${safeDesc}">`)
+                           .replace(/<meta property="og:description" content=".*?"\s*\/?>/, `<meta property="og:description" content="${safeDesc}">`)
+                           .replace(/<meta property="twitter:description" content=".*?"\s*\/?>/, `<meta property="twitter:description" content="${safeDesc}">`);
+            }
+            if (seo.keywords) {
+                const safeKeywords = escapeHtmlAttr(seo.keywords);
+                html = html.replace(/<meta name="keywords" content=".*?"\s*\/?>/, `<meta name="keywords" content="${safeKeywords}">`);
+            }
         }
 
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
